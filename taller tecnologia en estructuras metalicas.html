@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Estructuras Metálicas - EPET 13</title>
+    <style>
+        /* Estilos Generales e Industriales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f5f7;
+            color: #2b2d42;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #1a1a24;
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid #ef233c;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            color: #8d99ae;
+            font-size: 16px;
+        }
+        nav {
+            background-color: #2b2d42;
+            text-align: center;
+            padding: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #ef233c;
+        }
+        main {
+            max-width: 950px;
+            margin: 25px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .seccion {
+            margin-bottom: 45px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #eef0f3;
+        }
+        h2 {
+            color: #1a1a24;
+            border-left: 6px solid #ef233c;
+            padding-left: 12px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 20px;
+        }
+        h3 {
+            color: #1a1a24;
+            text-transform: uppercase;
+            font-size: 16px;
+            margin-top: 25px;
+        }
+        
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #2b2d42;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* Bloque de Alerta de Seguridad */
+        .alerta-seguridad {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .alerta-seguridad ul {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+        }
+
+        /* Estilos del Cuestionario */
+        .test-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .pregunta {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .opciones {
+            margin-top: 5px;
+            font-weight: normal;
+        }
+        .opciones label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        /* Estilos de la Calculadora Térmica */
+        .calculadora-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .grupo-input {
+            margin-bottom: 15px;
+        }
+        .grupo-input label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .grupo-input input, .grupo-input select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .btn-accion {
+            background-color: #ef233c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+            transition: background 0.3s;
+            margin-bottom: 10px;
+        }
+        .btn-accion:hover {
+            background-color: #d90429;
+        }
+        .btn-secundario {
+            background-color: #2b2d42;
+            color: white;
+        }
+        .btn-secundario:hover {
+            background-color: #1a1a24;
+        }
+        .resultado-caja {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Galería de Imágenes Cuadrícula */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tarjeta-galeria {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .tarjeta-galeria img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .tarjeta-galeria p {
+            padding: 10px;
+            margin: 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Formulario de Informes */
+        .form-informe {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        .form-informe textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Taller de Estructuras Metálicas</h1>
+        <p>E.P.E.T. Nº 13 — Chos Malal, Neuquén</p>
+    </header>
+
+    <nav>
+        <a href="#propiedades">Propiedades</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#cronograma">Horarios</a>
+        <a href="#bibliografia">Bibliografía</a>
+        <a href="#evaluacion">Autoevaluación</a>
+        <a href="#galeria">Trabajos</a>
+        <a href="#informes">Entrega</a>
+    </nav>
+
+    <main>
+        <!-- SECCIÓN 1: Fundamentos Técnicos -->
+        <section id="propiedades" class="seccion">
+            <h2>Propiedades Térmicas de los Aceros</h2>
+            <p>El acero estructural reacciona directamente a las variaciones térmicas del entorno, los procesos de soldadura por arco eléctrico y la forja. Abajo se detallan sus comportamientos clave:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad Mecánica/Térmica</th>
+                        <th>Descripción Técnica en Estructuras</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Dilatación Lineal</strong></td>
+                        <td>Aumento dimensional de longitud provocado por el calor. Requiere juntas de expansión.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conductividad Térmica</strong></td>
+                        <td>Capacidad de transferir energía cinética térmica. Influye en las zonas afectadas por el calor (ZAC) al soldar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pérdida de Resistencia</strong></td>
+                        <td>Al superar los 550°C, el acero pierde su límite elástico de diseño estructural.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 2: Calculadora Real de Dilatación Lineal con Descarga -->
+        <section id="calculadora" class="seccion">
+            <h2>Calculadora Científica de Dilatación Térmica</h2>
+            <p>Calculá cuánto se expandirá una barra metálica estructural usando la fórmula física oficial: <code>ΔL = α · L₀ · ΔT</code></p>
+            
+            <div class="calculadora-box">
+                <div class="grupo-input">
+                    <label for="material">Tipo de Acero / Metal:</label>
+                    <select id="material">
+                        <option value="0.000012">Acero Estructural / Al Carbono (α = 12x10⁻⁶)</option>
+                        <option value="0.000017">Acero Inoxidable (α = 17x10⁻⁶)</option>
+                        <option value="0.000011">Hierro Forjado (α = 11x10⁻⁶)</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label for="longitud">Longitud Inicial de la Viga o Perfil (en metros):</label>
+                    <input type="number" id="longitud" placeholder="Ej: 6" min="0" step="0.1">
+                </div>
+                <div class="grupo-input">
+                    <label for="temp-inicial">Temperatura Inicial Ambiental (°C):</label>
+                    <input type="number" id="temp-inicial" placeholder="Ej: 20" value="20">
+                </div>
+                <div class="grupo-input">
+                    <label for="temp-final">Temperatura Máxima Alcanzada o de Soldadura (°C):</label>
+                    <input type="number" id="temp-final" placeholder="Ej: 600">
+                </div>
+                
+                <button class="btn-accion" onclick="calcularDilatacion()">Calcular Variación Estructural</button>
